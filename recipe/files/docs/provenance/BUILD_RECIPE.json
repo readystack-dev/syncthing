@@ -1,0 +1,75 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "syncthing",
+  "image": "readystack/syncthing:v2.1.7-CE-ubuntu24.04-r5",
+  "build_method": "source-rebuild-go",
+  "source": {
+    "repo": "https://github.com/syncthing/syncthing",
+    "ref": "v2.1.7",
+    "builder_image": "golang:1.26.11-bookworm",
+    "go_version_required": "1.25.0",
+    "_version_note": "v2.1.1 is the LATEST syncthing GA (queue-latest-version policy, owner 2026-06-25). go.mod directive is `go 1.25.0`; builder is golang:1.26-bookworm with GOTOOLCHAIN=local so the current (1.26) toolchain compiles, never a stale go.mod-pinned toolchain (stale-stdlib CVE class).",
+    "vendor_build": {
+      "tooling": [
+        "make"
+      ],
+      "cmds": [
+        "go generate github.com/syncthing/syncthing/lib/api/auto"
+      ],
+      "_note": "GENERATED-embed materialization (the prometheus/gitea pattern, NOT the node `webui` pattern). The committed source ships the pre-built static GUI under gui/ (themes default/dark/light/black) but lib/api/auto/gui.files.go (which defines auto.Assets, ~5.8MB of gzipped asset bytes) is GITIGNORED and must be generated. `go generate ./lib/api/auto` runs the //go:generate directive in lib/api/auto/doc.go, executing the in-tree pure-Go `go run script/genassets.go -o gui.files.go ../../../gui` \u2014 fully offline, no npm/node/yarn/webpack. This emits lib/api/auto/gui.files.go in-tree. It then survives `go mod tidy && go mod vendor` (it is a main-module source file, not a dependency), so the hermetic offline stage's plain `go build -tags noupgrade ./cmd/syncthing` compiles cleanly instead of failing with `undefined: auto.Assets`. NO `nodejs`/`node` in tooling (so the generator does NOT trigger a nodesource install); the only tools needed are the Go toolchain (baked in the builder) + git. Equivalent canonical alternative: `go run build.go -no-upgrade build syncthing` (also runs this generate via lazyRebuildAssets) \u2014 we use the bare `go generate` because the offline stage does the real version-stamped compile. Do NOT use `-tags noassets`: it substitutes a blank <html></html> stub, not the real GUI."
+    },
+    "source_date_epoch": 1795164602,
+    "source_date_epoch_provenance": "the time release v2.1.7-CE-ubuntu24.04-r5 was cut (2026-11-20T08:50:02Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d6d0181f7d46, dated 2026-10-20T19:54:38Z (source.commit_epoch).",
+    "commit": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+    "source_date_epoch_basis": "release-cut",
+    "commit_epoch": 1792526078
+  },
+  "binaries_from_source": [
+    {
+      "name": "syncthing",
+      "main_pkg": "./cmd/syncthing",
+      "cgo_enabled": 0,
+      "build_tags": [
+        "noupgrade"
+      ],
+      "ldflags": "-s -w -X github.com/syncthing/syncthing/lib/build.Version=v@VERSION_BARE@ -X github.com/syncthing/syncthing/lib/build.Tags=noupgrade",
+      "out_path": "/usr/bin/syncthing",
+      "verify_subcmd": "--version",
+      "_note": "Single binary. `noupgrade` disables the self-updater (we ship a fixed CE release; no auto-upgrade). The offline stage runs `go build` directly (NOT build.go), so the version MUST be stamped explicitly via -X lib/build.Version (build.go would otherwise derive it from the git tag, which the --depth-1 vendored tree lacks); -X lib/build.Tags=noupgrade makes the version string report `[noupgrade]`. CGO_ENABLED=0 selects the pure-Go modernc.org/sqlite driver (version string shows [modernc-sqlite]); the mattn->calmh go-sqlite3 replace directive is CGO-only and never compiled here. Verified live on <redacted: internal host>: `syncthing --version` => `syncthing v2.1.1 \"Hafnium Hornet\" (go1.26.x linux-amd64) ... [modernc-sqlite, noupgrade]`, serves the full Angular GUI at :8384, /rest/noauth/health => 200 {\"status\":\"OK\"}."
+    }
+  ],
+  "runtime_packages": [
+    "base-files",
+    "base-passwd",
+    "ca-certificates",
+    "coreutils",
+    "dash",
+    "libacl1",
+    "libc6",
+    "libpcre2-8-0",
+    "libreadline8t64",
+    "libselinux1",
+    "libsqlite3-0",
+    "libssl3t64",
+    "libtinfo6",
+    "openssl",
+    "readline-common",
+    "sed",
+    "sqlite3",
+    "tar",
+    "tzdata",
+    "zlib1g"
+  ],
+  "runtime_base": {
+    "kind": "chisel",
+    "shell": true,
+    "tools": [
+      "mkdir",
+      "sed",
+      "sqlite3",
+      "tar",
+      "chown"
+    ],
+    "packages": "vendored/chisel/packages.tsv"
+  }
+}

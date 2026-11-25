@@ -1,0 +1,6 @@
+image_manifest_digest=sha256:7bb28e315ee824754fee7ce189d955fab65d4448bf29f8e9d64b89685b00525b
+config_digest=sha256:7693e485896c2fb55720c9521bd9375d27519ce45d74f1e3f7b76f2e677ee38a
+tag=readystack/syncthing:v2.1.7-CE-ubuntu24.04-r5
+probe_port=8384
+probe_path=/rest/noauth/health
+probe_timeout=180

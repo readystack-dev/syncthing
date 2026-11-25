@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "syncthing",
+  "repo": "https://github.com/syncthing/syncthing",
+  "ref": "v2.1.7",
+  "commit": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+  "tree_listing_sha256": "29190459a024f777fe48e236b121a638068ac992896a82baae8543a2d669912d",
+  "file_count": 945
+}
