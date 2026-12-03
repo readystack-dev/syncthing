@@ -6,13 +6,13 @@
 
 # Syncthing: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/syncthing:v2.1.7-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/syncthing:v2.1.7-CE-ubuntu24.04-r6`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v2.1.7-CE-ubuntu24.04-r5](https://github.com/readystack-dev/syncthing/releases/tag/v2.1.7-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/syncthing:v2.1.7-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/syncthing/tags), manifest digest `sha256:7bb28e315ee824754fee7ce189d955fab65d4448bf29f8e9d64b89685b00525b`
+- Release: [v2.1.7-CE-ubuntu24.04-r6](https://github.com/readystack-dev/syncthing/releases/tag/v2.1.7-CE-ubuntu24.04-r6)
+- Image: [`docker.io/readystack/syncthing:v2.1.7-CE-ubuntu24.04-r6`](https://hub.docker.com/r/readystack/syncthing/tags), manifest digest `sha256:26cb79729dfc8256399a55d8795b0b68bbcf084e3f675f5bc38d5c1c68d05849`
 - Product page: https://readystack.dev/products/syncthing
 - Source and build recipe: https://readystack.dev/products/syncthing/recipe
-- Build trail: https://readystack.dev/products/syncthing/trail/v2.1.7-CE-ubuntu24.04-r5
+- Build trail: https://readystack.dev/products/syncthing/trail/v2.1.7-CE-ubuntu24.04-r6
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=syncthing
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/syncthing/syncth
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-20 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 15 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`syncthing`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-20; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/syncthing.
@@ -45,7 +45,7 @@ Syncthing is distributed under its upstream licence (MPL-2.0); the kit contains 
 
 ## Download
 
-From the [v2.1.7-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/syncthing/releases/tag/v2.1.7-CE-ubuntu24.04-r5): `ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r5.tar.gz` (477.7 MB), SHA-256 `c6059ce2922214490f4a93ed42ab2b7c1df12addd44d68c824cdbba8f1a2e979`.
+From the [v2.1.7-CE-ubuntu24.04-r6 release](https://github.com/readystack-dev/syncthing/releases/tag/v2.1.7-CE-ubuntu24.04-r6): `ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r6.tar.gz` (477.7 MB), SHA-256 `7fd3cd05c777e6d9b995a2ca12856d5ead3e58f8fee3cc2fc94f9dc01c5042ea`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r5.rebuild.json
+  --bundle ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r6.rebuild.json.sigstore ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r6.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r5.tar.gz
-cd v2.1.7-CE-ubuntu24.04-r5
+tar -xpzf ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r6.tar.gz
+cd v2.1.7-CE-ubuntu24.04-r6
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-syncthing-v2.1.7-CE-ubuntu24.04-r6.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
